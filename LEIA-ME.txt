@@ -1,0 +1,44 @@
+Fio a Fio — app de cronograma capilar
+
+COMO IMPORTAR UM PDF
+1. Abra o site do app em uma conexão com a internet.
+2. Entre na aba “Importar PDF” e escolha seu arquivo.
+3. Confira e corrija as datas, etapas e produtos encontrados.
+4. Toque em “Adicionar ao cronograma”.
+
+A leitura usa PDF.js carregado do cdnjs na primeira importação. O PDF é lido
+localmente no navegador e não é enviado ao servidor do app. A primeira carga
+do leitor precisa de internet. PDFs escaneados como imagens não têm texto para
+extração nesta versão; use um PDF com texto selecionável.
+
+O leitor usa a posição dos textos para identificar cabeçalhos e células, agrupar
+cada linha pela data e manter a ordem visual. Ele suporta tabelas com datas em
+linhas ou em colunas e preserva o nome da etapa e os conteúdos das demais
+colunas, sem repetir os títulos dos cabeçalhos: as colunas de cuidado e
+finalização são unidas na sequência em que aparecem. Em tabelas de cronograma
+com quatro colunas, importa apenas o conteúdo da 3ª e da 4ª coluna como uma
+sequência de produtos e cuidados, separada por “+”. Revise os campos antes de
+salvar, pois cada PDF pode nomear e organizar as colunas de forma diferente.
+PDFs escaneados como imagem ainda exigem OCR.
+As semanas do calendário têm setas para navegar entre as datas importadas. Os
+cuidados importados ficam salvos no armazenamento local do navegador.
+
+Para usar como app no iPhone, publique a pasta em um serviço HTTPS e abra o link
+no Safari. Use Compartilhar > Adicionar à Tela de Início. O pacote inclui um
+apple-touch-icon PNG com a marca Fio a Fio para o ícone do iPhone. Se o app já
+estiver instalado, remova o ícone antigo da Tela de Início e adicione de novo
+depois de publicar estes arquivos.
+
+LEMBRETES
+Na tela inicial, escolha o horário e toque em “Ativar lembrete”. O navegador
+pedirá permissão. O lembrete local verifica o cronograma enquanto a página do
+app está aberta. Se o app for fechado ou suspenso pelo iPhone, um timer local
+não é garantido. Para notificações confiáveis com o app fechado, é necessário
+integrar um serviço de Web Push com um servidor para armazenar a inscrição e
+enviar o aviso na data programada. No iPhone, Web Push requer iOS/iPadOS 16.4+
+e o app adicionado à Tela de Início.
+
+No calendário, tocar em uma data seleciona o dia e atualiza o cartão de
+informações abaixo; isso não conclui o cuidado. Datas futuras mostram o botão
+“Indisponível”. Em hoje ou em datas passadas, “Concluir” registra o cuidado; o
+registro é salvo no aparelho e o cartão avança para o próximo cuidado.
