@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fio a Fio">
+  <meta name="description" content="Seu cronograma capilar, no seu ritmo.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Fio a Fio — Cronograma capilar</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">f</span><span>fio a fio</span></div>
+      <button class="icon-button" id="settingsButton" aria-label="Configurações">⚙</button>
+    </header>
+
+    <nav class="tab-nav" aria-label="Seções do app">
+      <button class="tab-button active" id="scheduleTab" aria-selected="true">Meu cronograma</button>
+      <button class="tab-button" id="importTab" aria-selected="false">Importar PDF</button>
+    </nav>
+
+    <section class="hero" data-view="schedule">
+      <p class="eyebrow" id="todayLabel">SEU CUIDADO, NO SEU RITMO</p>
+      <h1>Um carinho<br>de cada vez<span class="period">.</span></h1>
+      <p class="hero-copy">Seu cronograma capilar para acompanhar com leveza.</p>
+      <div class="streak-card">
+        <div><span class="streak-number" id="completedCount">0</span><span class="streak-caption"> cuidados<br>registrados</span></div>
+        <div class="streak-art" aria-hidden="true">✳</div>
+      </div>
+    </section>
+
+    <section class="section schedule-section" data-view="schedule">
+      <div class="section-heading"><div><p class="eyebrow">SEU PLANO</p><h2 id="weekTitle">Esta semana</h2></div><div class="week-controls"><button class="week-arrow" id="prevWeek" aria-label="Semana anterior">‹</button><button class="text-button" id="editPlan">Editar</button><button class="week-arrow" id="nextWeek" aria-label="Próxima semana">›</button></div></div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <section class="section next-section" data-view="schedule">
+      <div class="section-heading"><div><p class="eyebrow">PRÓXIMO CUIDADO</p><h2 id="nextTitle">Tudo em dia</h2></div></div>
+      <div class="next-card" id="nextCard"></div>
+    </section>
+
+    <section class="section reminder-section" data-view="schedule">
+      <div class="section-heading"><div><p class="eyebrow">AVISOS NO CELULAR</p><h2>Lembrete do cronograma</h2></div></div>
+      <div class="reminder-card">
+        <p>Escolha o horário para receber um aviso nos dias com cuidado programado.</p>
+        <label for="reminderTime">Horário do aviso</label>
+        <div class="reminder-controls"><input id="reminderTime" type="time" value="09:00"><button class="primary-button" id="enableReminder">Ativar lembrete</button></div>
+        <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite">No iPhone, adicione o app à Tela de Início e permita notificações.</p>
+      </div>
+    </section>
+
+    <section class="section guide-section" data-view="schedule">
+      <div class="section-heading"><div><p class="eyebrow">ENTENDA AS ETAPAS</p><h2>O que seu fio pede</h2></div></div>
+      <div class="guide-list">
+        <article class="guide-item"><span class="guide-icon hydration">◌</span><div><h3>Hidratação</h3><p>Ajuda a repor água e dar maciez.</p></div></article>
+        <article class="guide-item"><span class="guide-icon nutrition">✿</span><div><h3>Nutrição</h3><p>Repõe lipídios e ajuda no brilho.</p></div></article>
+        <article class="guide-item"><span class="guide-icon reconstruction">⌁</span><div><h3>Reconstrução</h3><p>Etapa para fios fragilizados; use com moderação.</p></div></article>
+      </div>
+    </section>
+    <section class="section import-section" data-view="import" hidden>
+      <p class="eyebrow">TRAGA SEU PLANO</p>
+      <h1>Importe seu PDF<span class="period">.</span></h1>
+      <p class="hero-copy">O app lê as células e mantém a ordem das datas, etapas e produtos do seu calendário.</p>
+      <label class="upload-card" for="pdfFile">
+        <span class="upload-icon">↑</span>
+        <strong>Escolher arquivo PDF</strong>
+        <span>O arquivo é analisado neste navegador.</span>
+        <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+      </label>
+      <div class="import-status" id="importStatus" role="status" aria-live="polite">PDFs com texto selecionável são compatíveis. Depois da leitura, revise os dados antes de adicionar ao calendário.</div>
+      <div id="importReview" hidden>
+        <div class="section-heading review-heading"><div><p class="eyebrow">CONFIRA ANTES DE SALVAR</p><h2 id="reviewTitle">Itens encontrados</h2></div></div>
+        <div class="import-rows" id="importRows"></div>
+        <div class="import-actions"><button class="secondary-button" id="cancelImport">Cancelar</button><button class="primary-button" id="applyImport">Adicionar ao cronograma</button></div>
+      </div>
+      <p class="privacy-note">A leitura acontece no seu aparelho. O PDF não é enviado para um servidor. A primeira importação precisa de internet para carregar o leitor de PDF.</p>
+    </section>
+    <footer data-view="schedule">Feito para cuidar de você e dos seus fios.<br><span>Seus dados ficam salvos neste aparelho.</span></footer>
+  </main>
+
+  <dialog id="planDialog">
+    <form method="dialog" id="planForm">
+      <div class="dialog-top"><div><p class="eyebrow">PERSONALIZE</p><h2>Seu cronograma</h2></div><button class="icon-button close-button" value="cancel" aria-label="Fechar">×</button></div>
+      <label for="washCount">Quantas vezes você lava o cabelo por semana?</label>
+      <select id="washCount"><option value="2">2 vezes</option><option value="3">3 vezes</option><option value="4">4 vezes</option></select>
+      <p class="form-hint">A sequência alterna hidratação e nutrição. A reconstrução aparece a cada 4 semanas para evitar excesso.</p>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancelar</button><button class="primary-button" id="savePlan" value="save">Salvar plano</button></div>
+      <button type="button" class="reset-button" id="resetData">Apagar histórico e dados importados</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
