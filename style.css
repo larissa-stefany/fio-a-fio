@@ -8,3 +8,27 @@ html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}:root{--
 .import-row textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:12px 'DM Sans',sans-serif;resize:vertical;line-height:1.5}.next-info span{white-space:pre-line}
 
 .splash-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--paper);opacity:1;transition:opacity .28s ease}.splash-screen.is-hidden{opacity:0;pointer-events:none}.splash-brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.4px;font-size:22px;color:var(--ink)}.splash-screen .brand-mark{width:52px;height:52px;font-size:36px}.splash-brand span:last-child{font-size:24px}@media(prefers-reduced-motion:reduce){.splash-screen{transition:none}}
+@media(max-width:559px){
+html{font-size:17px}
+.brand{font-size:17px}
+.eyebrow{font-size:11px}
+.tab-button{font-size:14px}
+.hero-copy{font-size:16px;line-height:1.5}
+.section h2,.dialog-top h2{font-size:25px}
+.day-name{font-size:11px}
+.day-num{font-size:15px}
+.day-type{font-size:10px;line-height:1.2}
+.next-info span{font-size:12px;line-height:1.45}
+.primary-button,.secondary-button{font-size:14px;padding:12px 13px}
+.guide-item h3{font-size:15px}
+.guide-item p{font-size:13px;line-height:1.45}
+.reminder-card>p:first-child,.reminder-card label{font-size:13px;line-height:1.5}
+.reminder-status{font-size:12px}
+footer{font-size:12px}
+.form-hint{font-size:13px}
+.import-status{font-size:14px}
+.upload-card strong{font-size:16px}
+.upload-card>span:last-of-type{font-size:13px}
+.privacy-note{font-size:12px}
+.text-button{font-size:14px}
+}
