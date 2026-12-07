@@ -1,7 +1,8 @@
-const CACHE='fioafio-cache-v13';
-const FILES=['./','./index.html','./style.css?v=13','./app.js?v=13','./manifest.json','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
+const CACHE='fioafio-cache-v14';
+const FILES=['./','./index.html','./style.css?v=14','./app.js?v=14','./manifest.json','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return response}).catch(()=>caches.match('./index.html'))))});
 self.addEventListener('push',event=>{let data={};try{data=event.data?event.data.json():{}}catch{};const title=data.title||'Fio a Fio';const options={body:data.body||'Hoje tem cuidado no seu cronograma capilar.',icon:'./icon-192.png',badge:'./icon-192.png',tag:data.tag||'fio-a-fio-cronograma',data:{url:data.url||'./'}};event.waitUntil(self.registration.showNotification(title,options))});
 self.addEventListener('notificationclick',event=>{event.notification.close();const target=new URL(event.notification.data?.url||'./',self.location.origin).href;event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const client of list)if(client.url.startsWith(self.location.origin)&&'focus'in client)return client.focus();return self.clients.openWindow?self.clients.openWindow(target):undefined}))});
+
