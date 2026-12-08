@@ -41,4 +41,19 @@ e o app adicionado à Tela de Início.
 No calendário, tocar em uma data seleciona o dia e atualiza o cartão de
 informações abaixo; isso não conclui o cuidado. Datas futuras mostram o botão
 “Indisponível”. Em hoje ou em datas passadas, “Concluir” registra o cuidado; o
-registro é salvo no aparelho e o cartão avança para o próximo cuidado.
+registro é salvo no aparelho e o cartão avança para o próximo cuidado. Para
+corrigir um registro, toque no dia e use “Desfazer”. Quando estiver em outra
+semana, o botão “Hoje” volta para a semana atual; também dá para arrastar a
+semana para os lados.
+
+BACKUP
+Os dados ficam só no navegador do aparelho. Em Configurações (engrenagem),
+“Salvar backup” gera um arquivo .json e “Restaurar” recupera esse arquivo em
+outro aparelho ou depois de limpar o navegador. Ali também é possível remover
+só o cronograma importado do PDF, mantendo o histórico.
+
+ATUALIZAÇÕES
+O app busca a versão mais nova dos próprios arquivos sempre que houver
+internet e usa o cache só offline. Não é mais preciso abrir com “?refresh=”.
+Ao publicar mudanças em style.css ou app.js, aumente o número “?v=” em
+index.html e sw.js.
